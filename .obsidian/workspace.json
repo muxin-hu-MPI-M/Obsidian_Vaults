@@ -134,7 +134,7 @@
             }
           }
         ],
-        "currentTab": 8
+        "currentTab": 7
       }
     ],
     "direction": "vertical"
@@ -272,7 +272,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Project-Surface_Waves/Meeting Note/Panel-Meeting_Note.md",
+                "file": "PhD-General/MPI-M/2026IMPRS-Retreat_Pre-Abstract.md",
                 "followCursor": true,
                 "showSearch": false,
                 "searchQuery": ""
@@ -347,8 +347,9 @@
       "obsidian-task-progress-bar:Open Task Genius view": false
     }
   },
-  "active": "290cf6c085017582",
+  "active": "2c1c0f50bf0347f3",
   "lastOpenFiles": [
+    "Project-Surface_Waves/Meeting Note/Panel-Meeting_Note.md",
     "PhD-General/MPI-M/2026IMPRS-Retreat_Pre-Abstract.md",
     "Project-Surface_Waves/Tips/Coding/Useful-Command.md",
     "Project-Surface_Waves/Meeting Note/Regular-Meeting_Note.md",
@@ -384,7 +385,6 @@
     "Project-Surface_Waves/Tips/ICON-Ocean_era5Forcing/ICON-era5waves-provider.md",
     "Project-Surface_Waves/Tips/ICON_Models/ICON-waves_Short-Overview_and_Current-Status.md",
     "2026-10-27.md",
-    "Project-Surface_Waves/Tips/Coding/Use-DASK-on-HPC.md",
     "Project-Surface_Waves/Tips/ICON-Ocean_era5Forcing",
     "Attachments/Codex Image 7 Aug 2026, 13_48_12.svg+xml",
     "Attachments/triangular_prism",
