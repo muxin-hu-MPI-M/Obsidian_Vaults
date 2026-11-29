@@ -25,10 +25,10 @@ tags:
 # Weekly Plan 
 
 ## [[2026-11-09]]
-- [ ] Finish the meeting note records #project/surfwaves 
+- [x] Finish the meeting note records #project/surfwaves 
 - [ ] Data availability under piControl and 4xCO2 for the model list #project/WMT 
 - [ ] Meeting with Robb and Dylan #project/WMT 
-	- [ ] Record meeting note
+	- [x] Record meeting note
 	- [ ] Create the Earth System Dynamics manuscript reference
 - [x] Simulation #project/surfwaves 
 	- [x] ocean 15-years spinup run with minimum output
