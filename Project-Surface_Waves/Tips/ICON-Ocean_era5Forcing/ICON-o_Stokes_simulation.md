@@ -47,6 +47,38 @@ Last Eddited: 2026-08-31
 ---
 # Note
 
+
+## [[2026-11-29]] Effective Stokes layer
+The most robust definition is based on the **cumulative Stokes heat, or volume transport vector**:
+
+$$
+
+R(D)=
+
+\frac{
+
+\left\|\mathbf{H}_S^{0:D}-\mathbf{H}_S^{0:H}\right\|_A
+
+}{
+
+\left\|\mathbf{H}_S^{0:H}\right\|_A
+
+},
+
+$$
+
+where the norm combines eastward and northward components and is weighted by ICON cell area.
+Define $D_s$ as the shallowest model interface for which $R(D)\leq1\%$ for all deeper levels and all climatological periods.
+
+> [!Important]
+> - by checking heat transport, setting the tolerance rate to be 1%, we find the best $D_s$ to be 0:13, level indices is 0-12, while for the volume transport, the best $D_s$ is 0:14, level indices is 0-13.
+> - However, defining a common-analysing depth to be 0:13 is reasonable, at that depth, the heat residual is below 1% in every period, while the volume residual is 1.09% annually and 1.18% in SON.
+
+- heat transport R:
+![[Screenshot 2026-11-30 at 17.39.20.png]]
+- volume transport R
+![[Screenshot 2026-11-30 at 17.40.16.png]]
+
 ## [[2026-11-29]] Consider both hori/verti advection 
 Once both horizontal and vertical advection are considered, we are no longer looking simply at heat transport associated with volume convergence.
 Recall that, under incompressibility,
@@ -76,8 +108,8 @@ we can expand the decomposition into six terms:
 $$ \begin{aligned} \Delta C^{3D}_{[z_b,z_t]}=-\rho_0c_p \int_{z_b}^{z_t}\bigg[ &\underbrace{ \Delta\mathbf v^L\cdot\nabla_h T_{\rm NW} +\Delta w^L\partial_zT_{\rm NW} }_{\text{Dynamical}}\\ +&\underbrace{ \mathbf v^L_{\rm NW}\cdot\nabla_h\Delta T +w^L_{\rm NW}\partial_z\Delta T }_{\text{Thermodynamic}}\\ +&\underbrace{ \Delta\mathbf v^L\cdot\nabla_h\Delta T +\Delta w^L\partial_z\Delta T }_{\text{Interaction}} \bigg]dz. \end{aligned} $$
 This is particularly useful for your investigation because it allows us to distinguish the effects of anomalous horizontal circulation from anomalous vertical circulation.
 
-## [[2026-11-27]] 30-60 deg mass overturning anomaly
-![[Pasted image 20261127133328.png |center|500]]
+## [[2026-11-27]] 30-60 deg volume overturning anomaly
+![[Pasted image 20261130171527.png]]
 - Global MOC: ICON’s online `global_moc` sums $-\rho_0Aw$ over wet native cells in 1 degree latitude bands, spreads each contribution across seven bands, and accumulates from north to south. 
 	- For `z-star` it uses the physical vertical velocity `w_deriv`, different from what we saved monthly coordinate velocity `w`
 	- So substituting it skips the moving coordinate correction, the edge-flux reconstruction `mass_flux` gives a closer match than using archived w
@@ -93,6 +125,15 @@ This is particularly useful for your investigation because it allows us to disti
 	- ≥3 Sv at 26.85 m: 52.5°S to 47.5°S (5.0° span) 
 	- Annual difference at the peak: +3.09 to +3.17 Sv 
 	- **Positive in 34 of 34 years**
+- Another more “fair comparisons”:
+
+| Depth window | Hemisphere (30-60) | RMS_anomaly/RMS_CTL | Peak-to-peak ratio |
+| ------------ | ------------------ | ------------------- | ------------------ |
+| 0-100m       | NH                 | 10.6%               | 13.8%              |
+|              | SH                 | 6.8%                | 8.3%               |
+| 0-50m        | NH                 | 13.8%               | 13.8%              |
+|              | SH                 | 10.9%               | 9.2%               |
+
 ## [[2026-11-26]] High-latitude Thermal overturning cell
 - Previously we found apart from the cancellation of Stokes contribution, there’s substantial additional large-scale structures remains in the upper 50m of the ocean
 - Within the upper ocean, there’s anomalous extratropical advective heat convergence in all ocean basins, combined with anomalous high-latitude heat divergence; Opposite spatial patterns observed in the deep ocean → indication of the overturning
