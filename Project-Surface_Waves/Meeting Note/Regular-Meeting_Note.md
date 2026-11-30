@@ -6,6 +6,19 @@ tags:
   - "#presenter/Nils_Brüggemann"
 Last Eddited: 2026-08-12
 ---
+# [[2026-11-30]]
+## Lecture notes: Theoretical Oceanography
+- Reynolds’ averaging: filtering the motion to low-frequency mean motion from the high frequency eddy motion, which is convenient for constant density or conservation equation in Boussinesq approximation
+- but for general case use mass (density) weighted (Hesselberg) average
+- molecular fluxes → energy loss to heat → looks like a friction tensor for the momentum equation
+- **linearisation**: make non-linear equation (products between two variables) sets linear
+	- e.g., equation of state: density is a nonlinear function between T, S and pressure
+	- how to do it: expansion in a small parameter $\epsilon$ → order, $\epsilon=0$ → zeroth order
+		- sort all equations by power (order)
+		- from one nonlinear equation, one gets an infinitive hierarchy of linear equations → truncate hierarchy after zero or first order
+		- basic state → zero order → constant variables
+	- example: scaling of zonal momentum equations
+
 # [[2026-11-26]]
 ## Discussion with Nobu
 - The surface anomalous overturning may related to the eastward Stokes drift, and due to Coriolis-Stokes drift, inducing a surface flow away from that eastward Stokes drift. Once it piles up the ocean, induce a downward velocity, and forming a overturning
