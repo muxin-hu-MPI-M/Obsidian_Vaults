@@ -131,17 +131,17 @@ $$ \boxed{ \int_z^0\Delta v^L(x,y,z')\,dz' \approx \frac{\Delta\tau_x(x,y,z)} {\
 We have now obtained a local relationship between the vertically integrated meridional transport anomaly and the anomalous turbulent zonal stress at depth \(z\).
 
 Define the meridional overturning streamfunction using a surface-downward integration convention:
-\[ \Psi^L(y,z) = \int_{x_W}^{x_E} \int_z^0v^L(x,y,z')\,dz'\,dx. \]
+$$ \Psi^L(y,z) = \int_{x_W}^{x_E} \int_z^0v^L(x,y,z')\,dz'\,dx. $$
 Its units are
-\[ [\Psi^L] = \mathrm{m\,s^{-1}}\times\mathrm m\times\mathrm m = \mathrm{m^3\,s^{-1}}. \]
+$$ [\Psi^L] = \mathrm{m\,s^{-1}}\times\mathrm m\times\mathrm m = \mathrm{m^3\,s^{-1}}. $$
 The difference between WW and NW is
-\[ \Delta\Psi^L(y,z) = \int_{x_W}^{x_E} \int_z^0\Delta v^L(x,y,z')\,dz'\,dx. \]
+$$ \Delta\Psi^L(y,z) = \int_{x_W}^{x_E} \int_z^0\Delta v^L(x,y,z')\,dz'\,dx. $$
 Substitute Equation (5):
-\[ \Delta\Psi^L(y,z) \approx \int_{x_W}^{x_E} \frac{\Delta\tau_x(x,y,z)} {\rho_0f}\,dx. \]
+$$ \Delta\Psi^L(y,z) \approx \int_{x_W}^{x_E} \frac{\Delta\tau_x(x,y,z)} {\rho_0f}\,dx. $$
 At a given latitude, the Coriolis parameter is constant along longitude:
-\[ f(y)=2\Omega\sin\phi. \]
+$$ f(y)=2\Omega\sin\phi. $$
 Therefore, \(f\) can be taken outside the zonal integral:
-\[ \boxed{ \Delta\Psi^L(y,z) \approx \frac{1}{\rho_0f(y)} \int_{x_W}^{x_E} \Delta\tau_x(x,y,z)\,dx } \tag{6} \]
+$$ \boxed{ \Delta\Psi^L(y,z) \approx \frac{1}{\rho_0f(y)} \int_{x_W}^{x_E} \Delta\tau_x(x,y,z)\,dx } \tag{6} $$
 
 ## [[2026-11-29]] Effective Stokes layer
 The most robust definition is based on the **cumulative Stokes heat, or volume transport vector**:
