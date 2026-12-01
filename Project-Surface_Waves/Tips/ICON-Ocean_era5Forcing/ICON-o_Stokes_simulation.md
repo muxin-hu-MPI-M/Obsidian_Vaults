@@ -47,6 +47,101 @@ Last Eddited: 2026-08-31
 ---
 # Note
 
+## [[2026-12-01]] Potential theory on overturning
+Starting from the WAB momentum equation:
+$$\frac{\partial \mathbf{v}^L}{\partial t} + (f+ \omega^L)\vec{z} \times \mathbf{v}^L + \frac{\nabla_h |\mathbf{v}^L|^2}{2}+ w^L \frac{\partial \mathbf{v}^L}{\partial z} + \frac{1}{\rho_0}\nabla_h p  - D_h \mathbf{v}^L - \frac{\partial}{\partial z} \mathrm{A}^{\mathrm{v}} \frac{\partial}{\partial z} \mathbf{v}^E - \zeta^s \vec{z} \times \mathbf{v}^L - \frac{\partial \mathbf{v}^s}{\partial t} = 0$$
+Express vertical momentum diffusion as a turbulent stress (as designed in ICON)
+$$\boldsymbol \tau= \rho_0 A^v \frac{\partial \mathbf v^E}{\partial z}$$
+where:
+$$\tau_x = \rho_0 A^v \frac{\partial u^E}{\partial z}, \qquad \tau_y = \rho_0 A^v \frac{\partial v^E}{\partial z}$$
+The vertical momentum diffusion term can therefore be expressed as:
+$$\frac{\partial}{\partial z} \left(A^v\frac{\partial\mathbf v^E}{\partial z}\right) = \frac{1}{\rho_0}\frac{\partial\boldsymbol\tau}{\partial z}.$$
+
+Note that $\boldsymbol\tau$ is the turbulent stress under the momentum-equation sign convention. The upward turbulent momentum flux has the opposite sign.
+
+For convenience, define all the remaining momentum terms, excluding the planetary Coriolis term and vertical momentum diffusion, as
+$$\begin{aligned} \mathbf R={}& \frac{\partial\mathbf v^E}{\partial t}+(\omega^L-\zeta^s) \hat{\mathbf z}\times\mathbf v^L+\nabla_h\frac{|\mathbf v^L|^2}{2} +w^L\frac{\partial\mathbf v^L}{\partial z}+\frac{1}{\rho_0}\nabla_hp -D_h\mathbf v^L. \end{aligned}$$
+> [!Important]
+> The momentum equation becomes $$\boxed{ f\hat{\mathbf z}\times\mathbf v^L = \frac{1}{\rho_0} \frac{\partial\boldsymbol\tau}{\partial z} -\mathbf R } \tag{1} $$
+
+At this point, we have not neglected any momentum terms from your supplied formulation.
+Define
+$$ \Delta(\cdot)=(\cdot)_{\rm WW}-(\cdot)_{\rm NW}. $$
+For WW:
+$$ f\hat{\mathbf z}\times\mathbf v^L_{\rm WW} = \frac{1}{\rho_0} \frac{\partial\boldsymbol\tau_{\rm WW}}{\partial z} -\mathbf R_{\rm WW}. $$
+For NW:
+$$ f\hat{\mathbf z}\times\mathbf v^L_{\rm NW} = \frac{1}{\rho_0} \frac{\partial\boldsymbol\tau_{\rm NW}}{\partial z} -\mathbf R_{\rm NW}. $$
+> [!Important]
+> Subtracting the two equations gives $$ \boxed{ f\hat{\mathbf z}\times\Delta\mathbf v^L = \frac{1}{\rho_0} \frac{\partial\Delta\boldsymbol\tau}{\partial z} -\Delta\mathbf R } \tag{2} $$
+
+where the ==**total transport velocity response:**==
+$$ \Delta\mathbf v^L = \mathbf v^L_{\rm WW}-\mathbf v^L_{\rm NW}. $$
+Since NW has no Stokes drift,
+$$ \boxed{ \Delta\mathbf v^L =\Delta\mathbf v^E+\mathbf v^s. } $$
+Importantly, Equation (2) also holds after time averaging:
+$$ f\hat{\mathbf z}\times\Delta\overline{\mathbf v^L} = \frac{1}{\rho_0} \frac{\partial\Delta\overline{\boldsymbol\tau}}{\partial z} -\Delta\overline{\mathbf R}. $$
+For simplicity, I omit the overbars in the following derivation, but the quantities can represent your annual or seasonal climatologies.
+
+> [!Math]
+> Here, if we go back to the diffusion expression: $$ f\hat{\mathbf z}\times\Delta\mathbf v^L = (\frac{\partial}{\partial z}A^v\frac{\partial \Delta \mathbf v^L}{\partial z} - \frac{\partial}{\partial z}A^v\frac{\partial \mathbf v^s}{\partial z}) -\Delta\mathbf R$$
+> the term: $$\frac{\partial}{\partial z}A^v\frac{\partial \mathbf v^s}{\partial z}$$ is served as an effective Stokes forcing on this balance
+
+Now integrate equation (2) with depth:
+$$\int^{0}_{z}f\hat{\mathbf z}\times\Delta\mathbf v^L\;dz= \int^{0}_{z} \frac{1}{\rho_0} \frac{\partial\Delta\boldsymbol\tau}{\partial z}\;dz - \int^{0}_{z} \Delta\mathbf R\; dz$$
+Define the vertical integrated anomalous two-dimensional volume transport (in both direction):
+$$\Delta \mathbf M^L = \int^{0}_{z}\Delta\mathbf v^L\;dz$$
+The equation can be rewritten as: $$f\hat{\mathbf z}\times \Delta \mathbf M^L= \frac{1}{\rho_0}[\Delta \boldsymbol \tau(z')]^{0}_{z} - \int^{0}_{z} \Delta\mathbf R\; dz$$
+Using fundamental theorem of calculus, $$\boxed{f\hat{\mathbf z}\times \Delta \mathbf M^L= \frac{\Delta \boldsymbol \tau(0)-\Delta \boldsymbol \tau(z)}{\rho_0} - \int^{0}_{z} \Delta\mathbf R\; dz} \tag{3}$$
+
+Now taking the zonal component of the equation (3):
+$$-f \Delta \mathbf M^L_y= -\frac{\Delta \boldsymbol \tau(0)-\Delta \boldsymbol \tau(z)}{\rho_0} + \int^{0}_{z} \Delta\mathbf R\; dz$$
+> [!Important]
+> Rewrite it we obtains: $$\boxed{\Delta \mathbf M^L_y=\int^{0}_{z}\Delta v^L(z')\;dz'= \frac{\Delta \tau_x(z)-\Delta \tau_x(0)}{\rho_0 f} + \frac{1}{f}\int^{0}_{z} \Delta\mathbf R_x(z')\; dz'} \tag{4}$$
+
+It tells us that the anomalous meridional volume transport above a given depth is related to:
+1. The difference in anomalous zonal turbulent stress between the surface and that depth.
+2. The vertically integrated contribution of the remaining zonal momentum terms.
+Here I have used a fixed upper boundary $z=0$. For the free-surface model we have, the exact transport budget should account for the actual surface height and layer thicknesses in each experiment.
+
+> [!Attention] **Now we introduce two main assumptions to simply this Ekman-Stokes balance**:
+> 1. The anomalous momentum balance is dominated by Coriolis and vertical momentum diffusion
+> 2. withStokes and noStokes experience the same applied surface momentum stress
+
+Assumption 1 gives:
+$$\mathbf \Delta R\approx 0$$
+This means that the changes in the following terms are relatively small in the relevant integrated momentum balance:
+- Momentum acceleration.
+- Horizontal and vertical momentum advection.
+- Relative-vorticity terms.
+- Horizontal pressure gradients.
+- Horizontal momentum diffusion.
+The anomalous momentum equation then reduces to
+$$f\hat{\mathbf z}\times\Delta\mathbf v^L \approx \frac{1}{\rho_0} \frac{\partial\Delta\boldsymbol\tau}{\partial z}.$$
+Equation (4) becomes
+$$\Delta M_y^L(x,y,z) \approx \frac{\Delta\tau_x(z)-\Delta\tau_x(0)} {\rho_0f}.$$
+
+Assumption 2 gives surface momentum stress is identical in the two experiments,
+$$ \tau_{x,\rm WW}(0)=\tau_{x,\rm NW}(0), $$
+then
+$$ \Delta\tau_x(0)=0. $$
+Therefore,
+$$ \boxed{ \Delta M_y^L(x,y,z) \approx \frac{\Delta\tau_x(x,y,z)} {\rho_0f} } \tag{5} $$
+or equivalently,
+$$ \boxed{ \int_z^0\Delta v^L(x,y,z')\,dz' \approx \frac{\Delta\tau_x(x,y,z)} {\rho_0f}. } $$
+We have now obtained a local relationship between the vertically integrated meridional transport anomaly and the anomalous turbulent zonal stress at depth \(z\).
+
+Define the meridional overturning streamfunction using a surface-downward integration convention:
+\[ \Psi^L(y,z) = \int_{x_W}^{x_E} \int_z^0v^L(x,y,z')\,dz'\,dx. \]
+Its units are
+\[ [\Psi^L] = \mathrm{m\,s^{-1}}\times\mathrm m\times\mathrm m = \mathrm{m^3\,s^{-1}}. \]
+The difference between WW and NW is
+\[ \Delta\Psi^L(y,z) = \int_{x_W}^{x_E} \int_z^0\Delta v^L(x,y,z')\,dz'\,dx. \]
+Substitute Equation (5):
+\[ \Delta\Psi^L(y,z) \approx \int_{x_W}^{x_E} \frac{\Delta\tau_x(x,y,z)} {\rho_0f}\,dx. \]
+At a given latitude, the Coriolis parameter is constant along longitude:
+\[ f(y)=2\Omega\sin\phi. \]
+Therefore, \(f\) can be taken outside the zonal integral:
+\[ \boxed{ \Delta\Psi^L(y,z) \approx \frac{1}{\rho_0f(y)} \int_{x_W}^{x_E} \Delta\tau_x(x,y,z)\,dx } \tag{6} \]
 
 ## [[2026-11-29]] Effective Stokes layer
 The most robust definition is based on the **cumulative Stokes heat, or volume transport vector**:
