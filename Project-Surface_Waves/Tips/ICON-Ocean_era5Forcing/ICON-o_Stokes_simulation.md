@@ -47,6 +47,29 @@ Last Eddited: 2026-08-31
 ---
 # Note
 
+## [[2026-12-02]] ERA5 wind stress applied to ICON
+Previously we discussed the potential theory on the anomalous overturning we found in the upper ocean, and the theory assumes:
+> [!Attention] **Now we introduce two main assumptions to simply this Ekman-Stokes balance**:
+> 1. The anomalous momentum balance is dominated by Coriolis and vertical momentum diffusion
+> 2. `withStokes` and `noStokes` experience the same applied surface momentum stress
+
+Our simulation configurations can largely confirm the assumption 2:
+- We select `bulk_wind_stress_type = 0` → which **selects the prescribed stress and leaves the bulk wind stress calculation (depending also on ocean) disabled**
+- The stress actually applied to the ocean is saved as `TopBC_SurfStress_u/v`.
+	- Over the **ice-free water** it equals the prescribed ERA5 stress
+	- In partially ice-covered cells, ICON weights the ERA5 stress by the open-water fraction and adds ice–ocean drag over the ice-covered fraction. Differences in ice cover or relative ice–ocean velocity can therefore change the applied stress.
+
+By using the `TopBC_SurfStress_u/v` for each ocean cell and month, calculating:
+$$(\tau_{u,\mathrm{WW}}-\tau_{u,\mathrm{NW}})^2 + (\tau_{v,\mathrm{WW}}-\tau_{v,\mathrm{NW}})^2$$
+averaged it with ocean-cell area weights and equal weights per month, then took the square root, find the `withStokes` simulation has the applied surface stress on ocean cells:
+
+| Latitude band                      | RMS of monthly applied-stress difference | Relative to `noStokes` stress RMS |
+| ---------------------------------- | ---------------------------------------- | --------------------------------- |
+| 30-60 S                            | $9.12\times 10^{-4} Pa$                  | 0.63%                             |
+| 30-60 N                            | $1.00\times 10^{-5} Pa$                  | 0.0053%                           |
+| 45-55 S around the annual MOC peak | $6.65\times 10^{-4} Pa$                  | 0.66%                             |
+> [!Important] Assumption 2 is valid!
+> For interpreting the MOC anomaly, it’s reasonable to treat the **applied ocean surface stress as nearly identical** in the two runs. The prescribed ERA5 stress was identical, and the applied-stress difference was under 0.7% of the control RMS in both 30–60° bands and about 0.005% near the Southern Ocean MOC peak.
 ## [[2026-12-01]] Potential theory on overturning
 Starting from the WAB momentum equation:
 $$\frac{\partial \mathbf{v}^L}{\partial t} + (f+ \omega^L)\vec{z} \times \mathbf{v}^L + \frac{\nabla_h |\mathbf{v}^L|^2}{2}+ w^L \frac{\partial \mathbf{v}^L}{\partial z} + \frac{1}{\rho_0}\nabla_h p  - D_h \mathbf{v}^L - \frac{\partial}{\partial z} \mathrm{A}^{\mathrm{v}} \frac{\partial}{\partial z} \mathbf{v}^E - \zeta^s \vec{z} \times \mathbf{v}^L - \frac{\partial \mathbf{v}^s}{\partial t} = 0$$
@@ -105,7 +128,8 @@ Here I have used a fixed upper boundary $z=0$. For the free-surface model we hav
 
 > [!Attention] **Now we introduce two main assumptions to simply this Ekman-Stokes balance**:
 > 1. The anomalous momentum balance is dominated by Coriolis and vertical momentum diffusion
-> 2. withStokes and noStokes experience the same applied surface momentum stress
+> 2. `withStokes` and `noStokes` experience the same applied surface momentum stress
+> 	- update [[2026-12-02]]: Yes. `withStokes` and `noStokes` applied the same stress `TopBC_SurfStress_u/v` on the **ice-free water**. While in partially ice-covered cells, the applied stress depends on ice cover and relative ice-ocean velocity. → This can therefore potentially breaks the assumption
 
 Assumption 1 gives:
 $$\mathbf \Delta R\approx 0$$
