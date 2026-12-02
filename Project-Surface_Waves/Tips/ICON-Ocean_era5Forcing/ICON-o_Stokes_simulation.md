@@ -30,7 +30,7 @@ Last Eddited: 2026-08-31
 
 ### Stage II — Three-dimensional shallow ocean circulation adjustment
 - [x] Identify the shallow Lagrangian overturning anomaly and associated vertical heat transport response.
-- [ ] Decompose global and basin-specific MOC anomalies into Stokes and Eulerian contributions.
+- [x] Decompose global and basin-specific MOC anomalies into Stokes and Eulerian contributions.
 - [ ] Identify the vertical and geographical structure of residual circulation.
 - [ ] Quantify regional volume transport pathways and vertical closure.
 - [ ] Diagnose momentum and vorticity balances, particularly Ekman–Stokes adjustment and turbulent momentum flux.
