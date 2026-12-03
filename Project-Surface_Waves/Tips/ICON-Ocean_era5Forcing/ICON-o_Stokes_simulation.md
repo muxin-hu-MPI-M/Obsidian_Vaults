@@ -54,13 +54,35 @@ where the vertical momentum diffusion as a turbulent stress (as designed in ICON
 $$\boldsymbol \tau= \rho_0 A^v \frac{\partial \mathbf v^E}{\partial z}$$
 where:
 $$\tau_x = \rho_0 A^v \frac{\partial u^E}{\partial z}, \qquad \tau_y = \rho_0 A^v \frac{\partial v^E}{\partial z}$$
-The $A^v$ is the momentum viscosity at each interior cell interface, at each model step, ICON computes:
+**The $A^v$ is the momentum viscosity at each interior cell interface’s edge. This is because the prognostic velocity in ICON lies in the cell edges, so dose the vertical gradient $\frac{\partial u^E}{\partial z}$.**
+
+But at each model step, ICON first computes the coefficient at the interface cell centre:
 $$A^v_{\mathrm{cell}} =\min\!\left(100\ \mathrm{m^2\,s^{-1}},\ 0.1\,L_{\mathrm{mix}}\sqrt{\max(E_{\mathrm{tke,old}},0)}\right).$$
 Both runs use TKE mixing with `tke_mxl_choice = 2` and the viscosity floor disabled. The TKE scheme uses this cell-interface coefficient in the shear production $A^v_{\mathrm{cell}}|\partial_z\mathbf u^E|^2$, saved as `tke_Tspr`.
 
-ICON then takes the arithmetic mean of the two neighbouring cell values at each wet interior edge interface. That edge coefficient, `A_veloc_v`, enters the implicit momentum diffusion. In `withStokes`, the solver applies it to the Eulerian velocity. In `noStokes`, the ocean velocity is already Eulerian.
+**ICON then takes the arithmetic mean of the two neighbouring cell values at each wet interior edge interface.** ==That edge coefficient, `A_veloc_v`, enters the implicit momentum diffusion.== In `withStokes`, the solver applies it to the Eulerian velocity. In `noStokes`, the ocean velocity is already Eulerian.
 
 which can be output directly, but not output in the `mux2611` group. However, we can estimate it using the current output.
+
+Workflow
+- Estimate the $A^v_{cell}$ at horizontal cell centre and the vertical layer interface
+- Take the arithmetic mean of the two cells that share the edge at the same depth interface
+	- This is different from project vectors at cell centres to edges as viscosity $A^v$ is a scalar
+	- Arithmetic mean gives identical weights on the both cells sharing the edge
+	- for Vector projection, the `cell2edges` uses the grid geometry to obtain the signed velocity component normal to the edge
+ - Project the archived Eulerian velocity to the edge at the two neighbouring layer centres, take its vertical difference using the stretched edge spacing
+ - Multiply the vertical difference by the edge viscosity → edge-normal stress
+ - Equation (6) uses the **zonal** stress on a straight latitude section. For our native staircase sections, the corresponding quantity is the section-normal projection of $\hat{\mathbf z}\times\boldsymbol\tau$.
+ - Calculate at each time step, then apply the same strategy when we calculate the zonal-integral for latitude bin, this would give the $\Delta \Psi^L(Latitude, z)$
+ - Take the time-average
+
+We should rotate velocity vector before projecting onto the section normal for equation (6). 
+> [!Important] Steps:
+> - **Compute viscosity at the cell interfaces.** Apply the TKE closure in each cell, then take the equal-weight mean of the two neighbouring cells at the same wet edge interface.
+> - **Compute the shear needed for the section.** Use `eulerian_u/v` in `withStokes` and `u/v` in `noStokes`. At the layer centers above and below each interface, rotate the vector $(u^E,v^E)$ to $(-v^E,u^E)$ and apply the same `cell2edges` projection as before, using velocity directly. Take the upper-minus-lower difference and divide by the stretched distance between the layer centers. Multiplying by $\rho_0 A^v_e$ gives $q_e=(\hat{\mathbf z}\times\boldsymbol\tau)\cdot\hat{\mathbf n}_e$, the stress component needed on the staircase section. Projecting the original velocity gives the edge-normal stress used in the momentum solver, a different component.
+> - **Subtract the runs and sum along the same native sections as the MOC.** At each depth interface, use the signed edge lengths and retain the measured surface correction from `TopBC_SurfStress_u/v`:$$ \widehat{\Delta\Psi}^{L}_{\tau}(\phi,z) =\frac{10^{-6}}{\rho_0 f(\phi)} \sum_{e\in\mathcal S_\phi(z)} \sigma_e L_e\, \big[\Delta q_e(z)-\Delta q_{e,\mathrm{sfc}}\big] \quad\text{in Sv}. $$Equation (6) already gives the transport **integrated from the surface to $z$**, so this sum gives one stream-function value per latitude and interface.
+> 	- here we can also assumes $\Delta q_{e,\mathrm{sfc}}\approx 0$ as the Assumption 2; however, we can also quantify the difference in the surface stress contributes in Sv on the same sections 
+> - **Average the monthly section estimates** into the annual and seasonal climatologies, using the same months and weights as the reconstructed MOC.
 
 ## [[2026-12-02]] ERA5 wind stress applied to ICON
 Previously we discussed the potential theory on the anomalous overturning we found in the upper ocean, and the theory assumes:
@@ -167,7 +189,7 @@ Therefore,
 $$ \boxed{ \Delta M_y^L(x,y,z) \approx \frac{\Delta\tau_x(x,y,z)} {\rho_0f} } \tag{5} $$
 or equivalently,
 $$ \boxed{ \int_z^0\Delta v^L(x,y,z')\,dz' \approx \frac{\Delta\tau_x(x,y,z)} {\rho_0f}. } $$
-We have now obtained a local relationship between the vertically integrated meridional transport anomaly and the anomalous turbulent zonal stress at depth \(z\).
+We have now obtained a local relationship between the vertically integrated meridional transport anomaly and the anomalous turbulent zonal stress at depth $z$.
 
 Define the meridional overturning streamfunction using a surface-downward integration convention:
 $$ \Psi^L(y,z) = \int_{x_W}^{x_E} \int_z^0v^L(x,y,z')\,dz'\,dx. $$
@@ -179,7 +201,7 @@ Substitute Equation (5):
 $$ \Delta\Psi^L(y,z) \approx \int_{x_W}^{x_E} \frac{\Delta\tau_x(x,y,z)} {\rho_0f}\,dx. $$
 At a given latitude, the Coriolis parameter is constant along longitude:
 $$ f(y)=2\Omega\sin\phi. $$
-Therefore, \(f\) can be taken outside the zonal integral:
+Therefore, $f$ can be taken outside the zonal integral:
 $$ \boxed{ \Delta\Psi^L(y,z) \approx \frac{1}{\rho_0f(y)} \int_{x_W}^{x_E} \Delta\tau_x(x,y,z)\,dx } \tag{6} $$
 
 ## [[2026-11-29]] Effective Stokes layer
