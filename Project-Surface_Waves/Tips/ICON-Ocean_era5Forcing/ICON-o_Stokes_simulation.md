@@ -46,6 +46,11 @@ Last Eddited: 2026-08-31
 
 ---
 # Note
+Alright, seems good to me, the correlation is about 97% between the theory and the moc reconstruction.
+
+Now I would like to extend the calculation to every month, and then calculate the time-mean for each period, Annual + seasons, as we did for the MOC reconstructions.
+
+Also, to match with the reconstructed MOC data, we want to have the theory predicted MOC anomaly for the whole latitude range and for the whole depth. I would also like to have two versions: (1) consider the surface stress difference (2) neglect the surface stress difference.
 
 ## [[2026-12-03]] Estimate turbulent stress
 Recall the potential theory on the overturning anomaly (Equation (6)):
@@ -58,7 +63,13 @@ $$\tau_x = \rho_0 A^v \frac{\partial u^E}{\partial z}, \qquad \tau_y = \rho_0 A^
 
 But at each model step, ICON first computes the coefficient at the interface cell centre:
 $$A^v_{\mathrm{cell}} =\min\!\left(100\ \mathrm{m^2\,s^{-1}},\ 0.1\,L_{\mathrm{mix}}\sqrt{\max(E_{\mathrm{tke,old}},0)}\right).$$
-Both runs use TKE mixing with `tke_mxl_choice = 2` and the viscosity floor disabled. The TKE scheme uses this cell-interface coefficient in the shear production $A^v_{\mathrm{cell}}|\partial_z\mathbf u^E|^2$, saved as `tke_Tspr`.
+Both runs use TKE mixing with `tke_mxl_choice = 2` and the viscosity floor disabled. The TKE scheme uses this cell-interface coefficient in the shear production $A^v_{\mathrm{cell}}|\partial_z\mathbf u^E|^2$, saved as `tke_Tspr`. 
+
+==Noticed that ICON use the pre-update TKE to compute viscosity==. Since we have the total tendency `tke_Ttot` for the TKE, the pre-update TKE for each step is:
+$$ \texttt{tke\_Ttot} =\frac{E_{\rm after}-E_{\rm before}}{\Delta t}. $$
+Taking matching monthly means preserves this linear identity:
+$$\overline{E_{\rm before}} =\overline{E_{\rm after}} -1200\,\overline{\texttt{tke\_Ttot}}.$$
+So this estimates the mean of the **pre-update states within the same month**.
 
 **ICON then takes the arithmetic mean of the two neighbouring cell values at each wet interior edge interface.** ==That edge coefficient, `A_veloc_v`, enters the implicit momentum diffusion.== In `withStokes`, the solver applies it to the Eulerian velocity. In `noStokes`, the ocean velocity is already Eulerian.
 
