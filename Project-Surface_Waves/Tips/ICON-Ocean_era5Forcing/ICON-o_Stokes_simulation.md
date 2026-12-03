@@ -215,6 +215,30 @@ $$ f(y)=2\Omega\sin\phi. $$
 Therefore, $f$ can be taken outside the zonal integral:
 $$ \boxed{ \Delta\Psi^L(y,z) \approx \frac{1}{\rho_0f(y)} \int_{x_W}^{x_E} \Delta\tau_x(x,y,z)\,dx } \tag{6} $$
 
+## [[2026-11-30]] Reconstruct MOC using velocity fields
+Previously we identified the MOC anomaly based on the direct model output `global_moc` (script: `mux2611_r2b7_global_qps`). However, the `global_moc` is calculated online from vertical transport through each layer interface using the physical vertical velocity `w_deriv` that includes the z-star stretching and moving-interface corrections
+
+At each interface, a wet cell contributes $-\rho_0 A_c w_{\mathrm{deriv},c}$. ICON spreads this contribution equally across seven 1° latitude rows using the cell-center row and three neighbors on each side. It then cumulatively sums the rows from north to south, giving the weighted vertical transport north of each latitude.
+
+Since we only saved the `w` instead of `w_deriv`, and we cannot separate the `w` from Eulerian and Stokes separately (limit of the model design), we tried to use the horizontal velocity to reconstruct the volume overturning
+
+Continuity is why the horizontal reconstruction works. ICON’s sign convention gives $$-\int_{\text{north of latitude}} w\,dA= -T_{\text{northward below the interface}}.$$
+On the native grid, this follows because fluxes across interior edges cancel when you sum the horizontal divergence over the northern cells
+
+This is the bottom-referenced form of our edge reconstruction. ICON itself computes its coordinate vertical velocity from mass_flux divergence, integrating upward from the seabed.
+
+On the z-star, ICON includes layer-volume changes in that continuity calculation. It then converts the coordinate velocity w to physical `w_deriv` using stretching, interface slope, and interface motion. So a plain bottom-up mass_flux sum approximates the online diagnostic.
+
+> [!Important] How to reconstruct based on the cell-centre velocity fields?
+> - script: /home/m/m301254/project_surfwaves/scripts/mux2611/mux2611_r2b7_calc_moc.py
+> - using both the velocity fields (including the velocity separation) and mass flux
+> - The streamfunction tells you **how much northward transport has accumulated above a depth. Its change between two depths tells you how much transport occurs in the layers between them.**
+> - **Reconstruction in our code**:
+> 	- At latitude $\phi$, let $E(\phi)$ be the native ICON edges that form the section. The northward transport anomaly in layer $k$, for component $a$, is $$T_{a,k}(\phi)=10^{-6}\sum_{e\in E(\phi)}s_{e,\phi}\,L_e\,M_{e,k}\,\mathcal P_e\!\left(h_k\mathbf u_{a,k}\right).$$
+> 	- Here $h_k$ is the cell layer thickness, $\mathcal P_e$ projects the thickness-weighted horizontal velocity onto the edge normal, $L_e$ is edge length, $M_{e,k}$ is the wet-edge mask, and $s_{e,\phi}$ makes transport into the northern region positive. The factor $10^{-6}$ converts $\mathrm{m^3\,s^{-1}}$ to Sv. For the archived check, we use the withStokes − noStokes edge mass_flux directly in place of the projected term.
+> 	- At interface $z_j$, we accumulate from the surface down: $$\Psi_a(\phi,z_j)=\sum_{k=0}^{j-1}T_{a,k}(\phi),\qquad \Psi_a(\phi,0)=0.$$
+> - **Because depth increases downward, a profile that increases with depth adds northward transport. A profile that decreases adds southward transport.**
+
 ## [[2026-11-29]] Effective Stokes layer
 The most robust definition is based on the **cumulative Stokes heat, or volume transport vector**:
 
