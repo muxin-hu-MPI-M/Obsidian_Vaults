@@ -47,6 +47,21 @@ Last Eddited: 2026-08-31
 ---
 # Note
 
+## [[2026-12-03]] Estimate turbulent stress
+Recall the potential theory on the overturning anomaly (Equation (6)):
+$$ \boxed{ \Delta\Psi^L(y,z) \approx \frac{1}{\rho_0f(y)} \int_{x_W}^{x_E} \Delta\tau_x(x,y,z)\,dx }$$
+where the vertical momentum diffusion as a turbulent stress (as designed in ICON)
+$$\boldsymbol \tau= \rho_0 A^v \frac{\partial \mathbf v^E}{\partial z}$$
+where:
+$$\tau_x = \rho_0 A^v \frac{\partial u^E}{\partial z}, \qquad \tau_y = \rho_0 A^v \frac{\partial v^E}{\partial z}$$
+The $A^v$ is the momentum viscosity at each interior cell interface, at each model step, ICON computes:
+$$A^v_{\mathrm{cell}} =\min\!\left(100\ \mathrm{m^2\,s^{-1}},\ 0.1\,L_{\mathrm{mix}}\sqrt{\max(E_{\mathrm{tke,old}},0)}\right).$$
+Both runs use TKE mixing with `tke_mxl_choice = 2` and the viscosity floor disabled. The TKE scheme uses this cell-interface coefficient in the shear production $A^v_{\mathrm{cell}}|\partial_z\mathbf u^E|^2$, saved as `tke_Tspr`.
+
+ICON then takes the arithmetic mean of the two neighbouring cell values at each wet interior edge interface. That edge coefficient, `A_veloc_v`, enters the implicit momentum diffusion. In `withStokes`, the solver applies it to the Eulerian velocity. In `noStokes`, the ocean velocity is already Eulerian.
+
+which can be output directly, but not output in the `mux2611` group. However, we can estimate it using the current output.
+
 ## [[2026-12-02]] ERA5 wind stress applied to ICON
 Previously we discussed the potential theory on the anomalous overturning we found in the upper ocean, and the theory assumes:
 > [!Attention] **Now we introduce two main assumptions to simply this Ekman-Stokes balance**:
