@@ -46,11 +46,6 @@ Last Eddited: 2026-08-31
 
 ---
 # Note
-Alright, seems good to me, the correlation is about 97% between the theory and the moc reconstruction.
-
-Now I would like to extend the calculation to every month, and then calculate the time-mean for each period, Annual + seasons, as we did for the MOC reconstructions.
-
-Also, to match with the reconstructed MOC data, we want to have the theory predicted MOC anomaly for the whole latitude range and for the whole depth. I would also like to have two versions: (1) consider the surface stress difference (2) neglect the surface stress difference.
 
 ## [[2026-12-03]] Estimate turbulent stress
 Recall the potential theory on the overturning anomaly (Equation (6)):
