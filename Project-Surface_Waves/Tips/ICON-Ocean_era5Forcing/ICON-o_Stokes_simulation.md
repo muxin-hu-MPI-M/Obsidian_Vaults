@@ -46,7 +46,15 @@ Last Eddited: 2026-08-31
 
 ---
 # Note
-
+## [[2026-12-04]] Theory-based MOC vs Observed MOC
+- Annual
+![[Pasted image 20261204182211.png]]
+- Seasonal
+![[Pasted image 20261204182233.png]]
+Summary:
+- **Global annual and seasonal agreement.** The theory captures the annual spatial pattern well (\(r=0.982\)) and gives an RMS amplitude **13% smaller** than the reconstruction. Both the RMS ratio and gain are below one in every season. JJA has the highest pattern correlation and lowest normalized RMSE. DJF has the weakest relative agreement, and SON has the largest absolute RMSE.
+- **Midlatitudes.** Pattern agreement is consistently stronger in 30–60°S than in 30–60°N. In the annual 20–150 m window, the theory is **16–17% weaker in RMS amplitude** in both bands. The largest annual band-mean discrepancies lie below the reconstructed peaks, at **40.6 m in the south** and **47.0 m in the north**. In the southern band, the JJA and SON discrepancies peak at the **54.1 m** Stokes-layer base. The strongest southern anomalies occur in JJA and SON, and the strongest northern midlatitude anomalies occur in DJF and MAM.
+- **Subtropics.** In DJF and MAM, the theory weakens the near-surface peaks and brings in the opposite-signed branch too shallowly. The shallow 5–30°N response reverses from **negative in DJF and MAM** to **positive in JJA and SON**. The theory captures that reversal. In JJA and SON, the shallow positive response occurs in both subtropical bands, with the theory **too weak in the south and too strong in the north**.
 ## [[2026-12-03]] Estimate turbulent stress
 Recall the potential theory on the overturning anomaly (Equation (6)):
 $$ \boxed{ \Delta\Psi^L(y,z) \approx \frac{1}{\rho_0f(y)} \int_{x_W}^{x_E} \Delta\tau_x(x,y,z)\,dx }$$
