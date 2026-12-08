@@ -53,7 +53,7 @@ Previously we found that the subsurface temperature anomaly hugs the “curvy”
 
 Following an observationally motivated method (Bindoff and McDougall 1994), we can decompose temperature anomalies at each locations into their spice and heave components:
 - **Spice** relates to along-isopycnal temperature (and salinity) anomalies without net density change. It results from changes of air-sea fluxes where isopycnals outcrop and from changes in mixing processes along isopycnals
-- **Heave** results from across isopycnal anomalies and diabatic heat flux, due for example to diapycnal mixing or varying water mass formation, and also results from adiabatic water mass rearrangement
+- **Heave** results from across isopycnal anomalies and diabatic heat flux, due for example to diapycnal mixing or varying water mass formation, and also results from adiabatic water mass rearrangement, all of which are associated with isopycnal displacement.
 
 Script: `/home/m/m301254/project_surfwaves/scripts/mux2611/mux2611_r2b7_calc_to_decomp.py`
 The script uses `noStokes` as the reference and `withStokes` as the target. At each target depth $z$, it finds the depth $z_r$ in the `noStokes` column with the **same potential density**:
@@ -64,6 +64,12 @@ $$ \boxed{ \begin{aligned} \text{Spice}(z) &= \theta_{\mathrm{with}}(z)-\theta_r
 The heave file also stores the first-order approximation as `linear_heave`, with depth positive downward:
 $$ \text{Linear heave}(z)=-(z-z_r)\, \left.\frac{\partial\theta_{\mathrm{no}}}{\partial z}\right|_z . $$
 
+> [!Warning] However, **some studies restrict the spice-heave decomposition to below the mixed layer**. Clément et al. (2022), for example, used the deepest mixed-layer depth over the simulation at each location as their cutoff. Clément et al. (2020) evaluated the decomposition _at_ the winter mixed-layer base to study the properties of water entering the ocean interior.
+
+The main reason is **weak vertical density stratification**. In the mixed layer, nearly the same density can occur over many metres. 
+- A small density change can then produce a large change in the inferred matching depth, or the density surface can outcrop in one run and have no nearby counterpart in the other. 
+- Consequently, a very small density anomaly can produce a large diagnosed displacement of the matching density surface.
+- Finite heave avoids applying a single local temperature gradient over the whole displacement, but it still depends on a meaningful density match.
 ## [[2026-12-06]] Anomalous MOC implication: zonal T anomaly
 Zonal-mean T anomaly + Pycnocline + MOC anomaly
 ![[Pasted image 20261208131403.png]]
