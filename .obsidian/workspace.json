@@ -120,7 +120,7 @@
             }
           }
         ],
-        "currentTab": 7
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -333,11 +333,14 @@
       "obsidian-task-progress-bar:Open Task Genius view": false
     }
   },
-  "active": "6cc5b3b4eb8877e3",
+  "active": "ecbc9dfbd0f1b840",
   "lastOpenFiles": [
+    "Attachments/Pasted image 20261208131403.png",
+    "Attachments/Pasted image 20261208131254.png",
+    "Attachments/Pasted image 20261208131140.png",
+    "Project-Surface_Waves/Tips/Coding/Useful-Command.md",
     "Project-Surface_Waves/Subject Note/Suzuki&Kemper_2016_Wave-Averaged-Boussinesq-Equations_Representations.md",
     "Project-Surface_Waves/Subject Note/Breivik_2014&2016_Note_Stokes-Drift-Profile.md",
-    "Project-Surface_Waves/Tips/Coding/Useful-Command.md",
     "Project-Surface_Waves/Tips/ICON-Ocean_era5Forcing/ICON-o_Stokes_simulation.md",
     "Attachments/Pasted image 20261204182233.png",
     "Attachments/Pasted image 20261204182211.png",
@@ -355,9 +358,7 @@
     "Attachments/Pasted image 20261127133328.png",
     "Attachments/Pasted image 20261126110219.png",
     "Attachments/Pasted image 20261126105138.png",
-    "Attachments/Pasted image 20261124124709.png",
     "2026-11-16.md",
-    "Attachments/Pasted image 20261117103725.png",
     "Project-Surface_Waves/Plan/Experimental/ICON_Simulation_EXP-ID.md",
     "Project-Surface_Waves/Tips/ICON-Ocean_era5Forcing/ICON-o_Stokes_Lagrangian_implementation.md",
     "Project-Surface_Waves/Tips/ICON_Models/ICON_Run_Long_Simulation.md",

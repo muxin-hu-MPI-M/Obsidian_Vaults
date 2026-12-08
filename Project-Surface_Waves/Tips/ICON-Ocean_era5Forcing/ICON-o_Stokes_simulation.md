@@ -46,13 +46,45 @@ Last Eddited: 2026-08-31
 
 ---
 # Note
+## [[2026-12-08]] T anomaly decomposition: Spice & Heave
+> [!Quote] “The spice and heave framework (Bindoff and McDougall 1994) has been used to differentiate the role of air–sea fluxes onto subducted along-isopycnal properties from isopycnal displacements, due either to changes in water mass formation or to dynamical wind-driven changes, in hydrographic sections.” (Clément et al., 2022, p. 4886)
+
+Previously we found that the subsurface temperature anomaly hugs the “curvy” mixed layer depth and follows the pycnoclines. **This is a strong indicator that the warming is isopycnal (following density layers) or advective, rather than purely diffusive**. In addition, the "curvy" MLD marks the exact boundary where ventilated waters leave the turbulent surface layer and enter the stratified ocean interior. All of these motivates the idea to decompose the temperature anomaly into different mechanisms.
+
+Following an observationally motivated method (Bindoff and McDougall 1994), we can decompose temperature anomalies at each locations into their spice and heave components:
+- **Spice** relates to along-isopycnal temperature (and salinity) anomalies without net density change. It results from changes of air-sea fluxes where isopycnals outcrop and from changes in mixing processes along isopycnals
+- **Heave** results from across isopycnal anomalies and diabatic heat flux, due for example to diapycnal mixing or varying water mass formation, and also results from adiabatic water mass rearrangement
+
+Script: `/home/m/m301254/project_surfwaves/scripts/mux2611/mux2611_r2b7_calc_to_decomp.py`
+The script uses `noStokes` as the reference and `withStokes` as the target. At each target depth $z$, it finds the depth $z_r$ in the `noStokes` column with the **same potential density**:
+$$ \sigma_{0,\mathrm{no}}(z_r)=\sigma_{0,\mathrm{with}}(z). $$
+It linearly interpolates the `noStokes` potential temperature at that depth to obtain $\theta_r=\theta_{\mathrm{no}}(z_r)$. The two saved contributions are
+$$ \boxed{ \begin{aligned} \text{Spice}(z) &= \theta_{\mathrm{with}}(z)-\theta_r,\\ \text{Heave}(z) &= \theta_r-\theta_{\mathrm{no}}(z). \end{aligned} } $$
+**Spice** compares temperatures on the same density surface. **Heave** compares two depths in the reference temperature profile. At every valid match, their sum gives the fixed-depth response $\theta_{\mathrm{with}}(z)-\theta_{\mathrm{no}}(z)$.
+The heave file also stores the first-order approximation as `linear_heave`, with depth positive downward:
+$$ \text{Linear heave}(z)=-(z-z_r)\, \left.\frac{\partial\theta_{\mathrm{no}}}{\partial z}\right|_z . $$
+
+## [[2026-12-06]] Anomalous MOC implication: zonal T anomaly
+Zonal-mean T anomaly + Pycnocline + MOC anomaly
+![[Pasted image 20261208131403.png]]
+Zonal-mean T anomaly + Pycnocline + MOC anomaly
+![[Pasted image 20261208131254.png]]
+> [!Important] **Interpretation**
+> - **Anomalous warming signals emerge near or below the mixed layer and follow the pycnocline during local summer and autumn in both mid-latitudes**
+> 	- The temperature anomaly magnitudes can reach to 0.1-0.15 K across 30 degrees in latitude during local autumn.
+> 	- Over the SH mid-latitudes (30-60 S), the temperature anomaly appears in latitude band where found the shallow overturning anomaly; This coincident is not found in the NH
+> - **Corresponding mixed layer cooling anomaly emerges during the same seasons where we found the subsurface warming;** 
+> 	- This is also reflected in the surface heat flux anomaly: Anomalous downward heat flux are found in mid-latitudes during local summer and autumn
+> - **The subsurface temperature anomalies are subsequently reentrained as the mixed layer deepens in winter and spring**; The mixed layer cooling anomaly transit to weak warming anomaly
+> - However, the largest temperature anomaly are not found when we have the strongest shallow overturning anomaly, which is local winter.
+
 ## [[2026-12-04]] Theory-based MOC vs Observed MOC
 - Annual
 ![[Pasted image 20261204182211.png]]
 - Seasonal
 ![[Pasted image 20261204182233.png]]
 Summary:
-- **Global annual and seasonal agreement.** The theory captures the annual spatial pattern well (\(r=0.982\)) and gives an RMS amplitude **13% smaller** than the reconstruction. Both the RMS ratio and gain are below one in every season. JJA has the highest pattern correlation and lowest normalized RMSE. DJF has the weakest relative agreement, and SON has the largest absolute RMSE.
+- **Global annual and seasonal agreement.** The theory captures the annual spatial pattern well ($r=0.982$) and gives an RMS amplitude **13% smaller** than the reconstruction. Both the RMS ratio and gain are below one in every season. JJA has the highest pattern correlation and lowest normalized RMSE. DJF has the weakest relative agreement, and SON has the largest absolute RMSE.
 - **Midlatitudes.** Pattern agreement is consistently stronger in 30–60°S than in 30–60°N. In the annual 20–150 m window, the theory is **16–17% weaker in RMS amplitude** in both bands. The largest annual band-mean discrepancies lie below the reconstructed peaks, at **40.6 m in the south** and **47.0 m in the north**. In the southern band, the JJA and SON discrepancies peak at the **54.1 m** Stokes-layer base. The strongest southern anomalies occur in JJA and SON, and the strongest northern midlatitude anomalies occur in DJF and MAM.
 - **Subtropics.** In DJF and MAM, the theory weakens the near-surface peaks and brings in the opposite-signed branch too shallowly. The shallow 5–30°N response reverses from **negative in DJF and MAM** to **positive in JJA and SON**. The theory captures that reversal. In JJA and SON, the shallow positive response occurs in both subtropical bands, with the theory **too weak in the south and too strong in the north**.
 ## [[2026-12-03]] Estimate turbulent stress
